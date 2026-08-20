@@ -1,0 +1,490 @@
+/* C:\xampp\htdocs\DecorCorner\styles.css */
+
+/* --- Variables de Diseño --- */
+:root {
+    --bg-dark: #0d0d0d;
+    --bg-card: #161616;
+    --bg-input: #222222;
+    --accent-gold: #d4af37;
+    --accent-gold-hover: #b89628;
+    --text-light: #f4f4f4;
+    --text-muted: #a0a0a0;
+    --border-color: #2a2a2a;
+    --font-main: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* --- Reset General --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    padding-bottom: 40px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Encabezado --- */
+header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 25px 0;
+    text-align: center;
+    background-color: rgba(13, 13, 13, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    color: var(--accent-gold);
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 300;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* --- Secciones --- */
+section {
+    margin: 40px 0;
+}
+
+.section-title {
+    color: var(--accent-gold);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    font-weight: 400;
+}
+
+/* --- Sección Bienvenida --- */
+.hero {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.hero p {
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* --- Catálogo de Productos --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-3px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 2px;
+    margin-bottom: 15px;
+    background-color: #000;
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.product-card .price {
+    color: var(--accent-gold);
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.product-card .description {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.product-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.qty-input {
+    width: 60px;
+    padding: 8px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    text-align: center;
+    border-radius: 4px;
+}
+
+/* --- Botones --- */
+.btn-gold {
+    background-color: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 10px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    width: 100%;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.btn-gold:hover {
+    background-color: var(--accent-gold-hover);
+}
+
+.btn-danger {
+    background-color: transparent;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 0.75rem;
+}
+
+.btn-danger:hover {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+/* --- Tabla del Carrito --- */
+.cart-table-wrapper {
+    overflow-x: auto;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.cart-table th, .cart-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cart-table th {
+    color: var(--accent-gold);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.cart-total-container {
+    text-align: right;
+    margin-top: 15px;
+    font-size: 1.2rem;
+}
+
+.cart-total-container span {
+    color: var(--accent-gold);
+    font-weight: bold;
+}
+
+/* --- Formulario de Finalizar Pedido --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    background-color: var(--bg-card);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    padding: 10px;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+}
+
+/* --- Caja Informativa de Pago SINPE --- */
+.sinpe-info-box {
+    background-color: #1a180e;
+    border: 1px solid var(--accent-gold);
+    padding: 20px;
+    border-radius: 4px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.sinpe-info-box h4 {
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+}
+
+.sinpe-number {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff;
+    margin: 8px 0;
+    letter-spacing: 2px;
+}
+
+/* --- Modal/Pantalla de Confirmación --- */
+.confirmation-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent-gold);
+    padding: 30px;
+    border-radius: 4px;
+    text-align: center;
+    margin: 30px 0;
+    display: none; /* Se activa dinámicamente con JavaScript */
+}
+
+.confirmation-box h3 {
+    color: var(--accent-gold);
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+/* --- Pie de Página --- */
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 50px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+/* --- Responsive para Pantallas Pequeñas --- */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.7rem;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Estilos del Chatbot DecorCorner */
+.chatbot-toggle-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #D4AF37;
+    color: #0D0D0D;
+    font-size: 26px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0px 4px 15px rgba(212, 175, 55, 0.4);
+    z-index: 9999;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.chatbot-toggle-btn:hover {
+    transform: scale(1.08);
+    background-color: #F3E5AB;
+}
+
+.chatbot-box {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 340px;
+    height: 460px;
+    background-color: #121212;
+    border: 1px solid #D4AF37;
+    border-radius: 12px;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    z-index: 9999;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.chatbot-hidden {
+    display: none;
+}
+
+.chatbot-header {
+    background-color: #1A1A1A;
+    color: #D4AF37;
+    padding: 12px 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #2A2A2A;
+}
+
+.chatbot-close-btn {
+    background: none;
+    border: none;
+    color: #A0A0A0;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.chatbot-close-btn:hover {
+    color: #FFFFFF;
+}
+
+.chatbot-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-msg {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.chat-msg.bot {
+    background-color: #222222;
+    color: #E0E0E0;
+    align-self: flex-start;
+    border-left: 3px solid #D4AF37;
+}
+
+.chat-msg.user {
+    background-color: #D4AF37;
+    color: #0D0D0D;
+    font-weight: 500;
+    align-self: flex-end;
+}
+
+.chatbot-quick-options {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    background-color: #1A1A1A;
+    overflow-x: auto;
+    border-top: 1px solid #2A2A2A;
+}
+
+.chatbot-quick-options button {
+    background-color: #262626;
+    color: #D4AF37;
+    border: 1px solid #3A3A3A;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.chatbot-quick-options button:hover {
+    background-color: #333333;
+}
+
+.chatbot-input-container {
+    display: flex;
+    padding: 10px;
+    background-color: #1A1A1A;
+    border-top: 1px solid #2A2A2A;
+}
+
+.chatbot-input-container input {
+    flex: 1;
+    background-color: #0D0D0D;
+    border: 1px solid #3A3A3A;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+}
+
+.chatbot-input-container input:focus {
+    border-color: #D4AF37;
+}
+
+.chatbot-input-container button {
+    background-color: #D4AF37;
+    color: #0D0D0D;
+    border: none;
+    padding: 8px 12px;
+    margin-left: 6px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
